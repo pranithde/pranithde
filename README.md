@@ -1,6 +1,6 @@
-# Okta "Joiner-Mover-Leaver" Lab (IAM) - Technical Write Up
+# Okta "Joiner-Mover-Leaver" Lab (IAM) – Technical Write-Up
 
-This is a hands-on Identity and Access Management (IAM) lab implemented in Okta, demonstrating the Joiner, Mover, Leaver (JML) identity lifecycle.
+This is a hands-on Identity and Access Management (IAM) lab implemented in Okta, demonstrating the Joiner, Mover, and Leaver (JML) identity lifecycle.
 
 The lab simulates a small enterprise environment where employee lifecycle events are used to automatically provision users, assign access based on groups, modify access when employees change roles, and revoke access when employees leave the organization.
 
@@ -8,29 +8,31 @@ The lab simulates a small enterprise environment where employee lifecycle events
 
 This lab implements the following Identity Lifecycle scenarios:
 
-- **Joiner**:  New employee onboarding and access provisioning
-- **Mover**:  Department or role change and access modification
-- **Leaver**:  Employee termination and access revocation
+- **Joiner:** New employee onboarding and access provisioning.
+- **Mover:** Department or role change and access modification.
+- **Leaver:** Employee termination and access revocation.
 
 ## Objectives
 
-1. Configure an Okta Workforce Identity environment
-2. Create groups for each role
-3. Create sample applications to be used by employees
-4. Assign the applications to groups based on requirement
-5. Create users and simulate the JML process
+1. Configure an Okta Workforce Identity environment.
+2. Create groups for each department or role.
+3. Create sample applications to be used by employees.
+4. Assign applications to groups based on business requirements.
+5. Create users and simulate the Joiner-Mover-Leaver (JML) process.
 
 ## Setup
 
-1. Create Okta account (Integrator or Free trial)
-2. Setup admin account login
-3. Begin Objectives
- 
+1. Create an Okta account using an Integrator account or Free Trial.
+2. Set up the administrator account and log in.
+3. Configure the required groups and applications.
+4. Begin executing the JML lifecycle scenarios.
+
 ## Organization Structure
 
-Due to Okta's integrator plan limitations, we will be having a very minimal Organization structure.
+Due to the limitations of the Okta Integrator plan, this lab uses a minimal organizational structure to demonstrate identity lifecycle management.
 
-**Departments And Applications**:
+### Departments and Applications
+
 ```mermaid
 flowchart LR
 
@@ -40,69 +42,90 @@ E[Engineering Department]
 
 G[GitLab]
 H[HubSpot]
-Q[Financy Quickbooks]
+Q[QuickBooks]
 
 E --> G
 M --> H
 F --> Q
 ```
 
-### Screenshots
+## Screenshots
 
-**Groups**:
+### Groups
 
-![groups](./assets/001-groups.png)
+![Groups](./001-groups.png)
 
-**Applications**:
+### Applications
 
-![applications](./assets/002-applications.png)
+![Applications](./002-applications.png)
 
-**Application-Group Assignments**:
+### Application-Group Assignments
 
-1. GitLab assignment:
+#### 1. GitLab Assignment
 
-![app-assign-1](./assets/003-app-assign-1.png)
+![GitLab Application Assignment](./003-app-assign-1.png)
 
-2. HubSpot assignment:
+#### 2. HubSpot Assignment
 
-![app-assign-2](./assets/004-app-assign-2.png)
+![HubSpot Application Assignment](./004-app-assign-2.png)
 
-3. QuickSpot assignment:
+#### 3. QuickSpot Assignment
 
-![app-assign-3](./assets/005-app-assign-3.png)
+![QuickSpot Application Assignment](./005-app-assign-3.png)
 
 ## Lab Execution
 
-### 1. Joiner
+### 1. Joiner – Employee Onboarding
 
-John Doe (johndoe@example.com) joins the company as Marketing Specialist:
+John Doe (`johndoe@example.com`) joins the company as a Marketing Specialist.
 
-![joiner-1](./assets/006-joiner-1.png)
+![Joiner - User Creation](./006-joiner-1.png)
 
-John automatically gains access to the Marketing tool Hubspot as soon as he is put in the Marketing Group:
+John automatically gains access to the Marketing application, HubSpot, as soon as he is added to the Marketing Department group.
 
-![joiner-2](./assets/007-joiner-2.png)
+![Joiner - Application Access](./007-joiner-2.png)
 
-### 2. Mover
+**Expected Result:**
+- The new employee is created in Okta.
+- The employee is added to the appropriate department group.
+- Application access is automatically provisioned based on group membership.
 
-John Doe shifts to the Engineering department (He is removed from "Marketing Department" group and added to "Engineering Department" group):
+### 2. Mover – Employee Role Change
 
-![mover-1](./assets/008-mover-1.png)
+John Doe transitions from the Marketing Department to the Engineering Department.
 
-John Doe's access to Marketing tools is revoked automatically and he gains access to Engineering Department's tools:
+He is removed from the Marketing Department group and added to the Engineering Department group.
 
-![mover-2](./assets/009-mover-2.png)
+![Mover - Group Change](./008-mover-1.png)
 
-### 3. Leaver
+John Doe's access to Marketing applications is revoked automatically, and he gains access to the Engineering Department's applications.
 
-John Doe exits the company:
+![Mover - Application Access Change](./009-mover-2.png)
 
-![leaver-1](./assets/010-leaver-1.png)
+**Expected Result:**
+- The employee's department group membership is updated.
+- Previous application access is revoked.
+- New application access is provisioned based on the updated group membership.
 
-John Doe's account has been de-activated so John Doe automatically loses access to all accounts:
+### 3. Leaver – Employee Offboarding
 
-![alt text](./assets/011-leaver-2.png)
+John Doe exits the organization.
+
+![Leaver - Employee Offboarding](./010-leaver-1.png)
+
+John Doe's Okta account is deactivated. As a result, he automatically loses access to the applications assigned through Okta.
+
+![Leaver - Account Deactivation](./011-leaver-2.png)
+
+**Expected Result:**
+- The employee account is deactivated.
+- Access to assigned applications is revoked or blocked.
+- The employee can no longer authenticate through the deactivated Okta account.
 
 ## Conclusion
 
-This lab has helped me understand the Joiner-Mover-Leaver process end-to-end in a hands-on lab environment in Okta. I learnt how to manage access and how to automatically grant and revoke access based on roles. 
+This lab helped me understand the Joiner-Mover-Leaver (JML) process end-to-end through a hands-on implementation in Okta.
+
+I gained practical experience in managing the employee identity lifecycle, configuring group-based application assignments, and automating access provisioning and deprovisioning based on employee roles and lifecycle events.
+
+This implementation demonstrates how Identity and Access Management (IAM) helps organizations enforce access control, improve security, and streamline employee onboarding, role transitions, and offboarding.
